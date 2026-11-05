@@ -1,0 +1,57 @@
+  <section class="view" id="view-admin">
+    <div class="page-head">
+      <div>
+        <h2>Admin</h2>
+        <p class="muted">Every transaction, forecast accuracy and the live state of the engine.</p>
+      </div>
+    </div>
+
+    <div class="kpis" id="adKpis"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Transaction history</h3>
+        <span class="tag" id="stackMeta">Stack · newest first</span>
+      </div>
+      <div class="segmented small" id="txFilter">
+        <label><input type="radio" name="sf" value="" checked><span>All</span></label>
+        <label><input type="radio" name="sf" value="CONFIRMED"><span>Confirmed</span></label>
+        <label><input type="radio" name="sf" value="PICKED_UP"><span>Picked up</span></label>
+        <label><input type="radio" name="sf" value="DISTRIBUTED"><span>Distributed</span></label>
+        <label><input type="radio" name="sf" value="REJECTED"><span>Rejected</span></label>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="txTable">
+          <thead><tr><th>Order</th><th>NGO</th><th>Item</th><th>Qty</th><th>Amount</th><th>Time</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3>Prediction accuracy (back-test)</h3>
+          <label class="field inline"><span>Window N</span>
+            <select id="windowSelect"><option>3</option><option>5</option><option selected>7</option><option>10</option></select>
+          </label>
+        </div>
+        <p class="muted small">For each past day, the line shows what the moving average of the previous N days would have predicted, against what was actually left over.</p>
+        <div class="chart-block">
+          <div class="chart-title"><b>Raw food</b><span id="accRaw"></span></div>
+          <div id="btRaw" class="chart"></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title"><b>Prepared food</b><span id="accPrep"></span></div>
+          <div id="btPrep" class="chart"></div>
+        </div>
+        <div class="legend"><span><i class="sw sw-actual"></i>Actual</span><span><i class="sw sw-pred line"></i>Predicted</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Engine state</h3><span class="tag">live structure sizes</span></div>
+        <div class="ds-grid" id="dsGrid"></div>
+        <div class="card-head mt"><h3>Engine activity</h3><button class="btn tiny ghost" id="refreshLog">Refresh</button></div>
+        <ul class="log" id="engineLog"></ul>
+      </div>
+    </div>
+  </section>

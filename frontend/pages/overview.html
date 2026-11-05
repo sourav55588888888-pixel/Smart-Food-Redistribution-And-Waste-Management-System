@@ -1,0 +1,44 @@
+  <section class="view active" id="view-overview">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Food Waste Prediction &amp; Redistribution System</p>
+        <h1>Leftover food from the canteen, in an NGO's hands before it spoils.</h1>
+        <p class="lead">Canteen staff record surplus raw and prepared food. The engine ranks it by how soon it spoils, NGOs request it, and every hand-over is logged. A moving-average model forecasts tomorrow's surplus so the kitchen can cook less.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-nav="canteen">Record surplus food</button>
+          <button class="btn ghost" data-nav="ngo">Browse as an NGO</button>
+        </div>
+      </div>
+      <div class="hero-forecast card">
+        <div class="card-head"><h3>Tomorrow's predicted surplus</h3><span class="tag">7-day moving average</span></div>
+        <div class="forecast-pair">
+          <div><span class="label">Raw food</span><strong id="ovPredRaw">–</strong></div>
+          <div><span class="label">Prepared food</span><strong id="ovPredPrep">–</strong></div>
+        </div>
+        <p class="muted small" id="ovPredNote"></p>
+      </div>
+    </div>
+
+    <div class="kpis" id="ovKpis"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3>Claim these first</h3>
+          <span class="tag" title="Top of the urgency min-heap">Min-Heap top 3</span>
+        </div>
+        <div id="ovUrgent" class="urgent-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>How it flows</h3><span class="tag">DSA + OOP engine</span></div>
+        <ol class="flow">
+          <li><b>Canteen records surplus</b><span>RawFood / PreparedFood object → Linked List + Min-Heap</span></li>
+          <li><b>NGOs browse the listing</b><span>Merge / Quick Sort, Binary Search for price filter</span></li>
+          <li><b>NGO sends a request</b><span>Pushed into the FIFO Order Queue</span></li>
+          <li><b>Matching engine decides</b><span>Hash Table NGO lookup, stock + expiry + capacity rules</span></li>
+          <li><b>Hand-over is logged</b><span>Transaction Stack, most recent first</span></li>
+          <li><b>Forecast updates</b><span>Dynamic Array history → moving average</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>

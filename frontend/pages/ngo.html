@@ -1,0 +1,44 @@
+  <section class="view" id="view-ngo">
+    <div class="page-head">
+      <div>
+        <h2>NGO Portal</h2>
+        <p class="muted">Pick available food, send a request, and confirm when it reaches people.</p>
+      </div>
+      <div class="ngo-picker">
+        <label class="field inline"><span>Acting as</span><select id="ngoSelect"></select></label>
+        <button class="btn ghost" id="openRegister">Register new NGO</button>
+      </div>
+    </div>
+
+    <div class="ngo-profile card" id="ngoProfile"></div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="segmented small" id="typeFilter">
+          <label><input type="radio" name="tf" value="" checked><span>All</span></label>
+          <label><input type="radio" name="tf" value="RAW"><span>Raw</span></label>
+          <label><input type="radio" name="tf" value="PREPARED"><span>Prepared</span></label>
+        </div>
+        <label class="field inline"><span>Sort by</span>
+          <select id="sortSelect">
+            <option value="urgency">Spoils soonest</option>
+            <option value="price">Price: low to high</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+        <label class="field inline"><span>Max price ₹</span><input id="maxPrice" type="number" min="0" step="1" placeholder="any"></label>
+      </div>
+      <p class="meta" id="foodsMeta"></p>
+      <div class="food-grid" id="foodGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>My requests</h3><span class="tag">viewHistory()</span></div>
+      <div class="table-wrap">
+        <table class="table" id="myOrders">
+          <thead><tr><th>Order</th><th>Item</th><th>Qty</th><th>Amount</th><th>Placed</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>

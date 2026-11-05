@@ -1,0 +1,39 @@
+<!-- Order dialog -->
+<dialog id="orderDialog">
+  <form method="dialog" id="orderForm">
+    <h3 id="odTitle">Request food</h3>
+    <p class="muted small" id="odSub"></p>
+    <label class="field"><span>Quantity (<span id="odUnit">kg</span>)</span>
+      <input type="number" id="odQty" min="0.1" step="0.1" required>
+    </label>
+    <input type="range" id="odRange" min="0.1" step="0.1">
+    <div class="od-total"><span>Amount payable</span><strong id="odAmount">₹0</strong></div>
+    <p class="hint" id="odCap"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" id="odSubmit" value="ok">Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Register NGO dialog -->
+<dialog id="ngoDialog">
+  <form method="dialog" id="ngoForm" autocomplete="off">
+    <h3>Register a new NGO</h3>
+    <label class="field"><span>NGO name</span><input name="name" required maxlength="60"></label>
+    <div class="row-2">
+      <label class="field"><span>Contact number</span><input name="contactNumber" required inputmode="numeric" placeholder="10 digits"></label>
+      <label class="field"><span>Daily capacity (kg)</span><input name="capacityPerDay" type="number" min="1" step="1" required value="20"></label>
+    </div>
+    <label class="field"><span>Address</span><input name="address" required maxlength="80"></label>
+    <div class="row-2">
+      <label class="field"><span>Nearest landmark</span><select name="landmark" id="landmarkSelect"><option value="">— not mapped —</option></select></label>
+      <label class="field"><span>Distance from it (km)</span><input name="distanceKm" type="number" min="0.1" step="0.1" placeholder="1.5"></label>
+    </div>
+    <p class="hint">The landmark links the NGO into the road graph so Dijkstra can find its distance from the canteen.</p>
+    <div class="dialog-actions">
+      <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" value="ok">Register</button>
+    </div>
+  </form>
+</dialog>

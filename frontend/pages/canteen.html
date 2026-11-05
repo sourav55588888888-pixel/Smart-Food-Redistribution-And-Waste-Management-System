@@ -1,0 +1,91 @@
+  <section class="view" id="view-canteen">
+    <div class="page-head">
+      <div>
+        <h2>Canteen Staff</h2>
+        <p class="muted" id="canteenName">Record leftover food, release NGO requests and track pick-ups.</p>
+      </div>
+    </div>
+
+    <div class="grid-canteen">
+      <form class="card" id="foodForm" autocomplete="off">
+        <div class="card-head"><h3>Record surplus food</h3></div>
+        <div class="segmented" role="radiogroup" aria-label="Food type">
+          <label><input type="radio" name="type" value="RAW" checked><span>Raw food</span></label>
+          <label><input type="radio" name="type" value="PREPARED"><span>Prepared food</span></label>
+        </div>
+        <p class="hint" id="typeHint">Unused ingredient stock — vegetables, grains, dairy.</p>
+
+        <label class="field"><span>Item name</span><input name="name" required placeholder="e.g. Tomatoes" maxlength="60"></label>
+        <div class="row-3">
+          <label class="field"><span>Quantity</span><input name="quantity" type="number" min="0.1" step="0.1" required placeholder="8"></label>
+          <label class="field"><span>Unit</span>
+            <select name="unit"><option>kg</option><option>litre</option></select>
+          </label>
+          <label class="field"><span>Price / unit (₹)</span><input name="price" type="number" min="0" step="0.5" required placeholder="20"></label>
+        </div>
+
+        <div class="raw-only row-2">
+          <label class="field"><span>Storage</span>
+            <select name="storageType"><option>Room</option><option>Refrigerated</option><option>Frozen</option></select>
+          </label>
+          <label class="field"><span>Shelf life left (days)</span><input name="shelfLifeDays" type="number" min="1" step="1" value="2"></label>
+        </div>
+        <div class="prep-only row-2" hidden>
+          <label class="field"><span>Cooked how long ago (hours)</span><input name="cookedHoursAgo" type="number" min="0" step="0.5" value="1"></label>
+          <label class="field"><span>Safe to eat within (hours of cooking)</span><input name="consumeWithinHours" type="number" min="0.5" step="0.5" value="6"></label>
+        </div>
+
+        <div class="formula" id="formula">urgency = shelf life − time since added</div>
+        <button class="btn primary block" type="submit">Add to inventory</button>
+      </form>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Current inventory</h3>
+          <span class="tag" id="invMeta">Linked List</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="invTable">
+            <thead><tr><th>ID</th><th>Item</th><th>Qty</th><th>Price</th><th>Time left</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3>NGO requests waiting</h3>
+          <span class="tag">FIFO Queue</span>
+        </div>
+        <p class="muted small">Requests are served strictly in arrival order. If two NGOs ask for the same item, the first one gets it.</p>
+        <ol class="queue" id="queueList"></ol>
+        <button class="btn primary block" id="processQueueBtn">Process queue</button>
+        <div id="processResults" class="results"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Awaiting pick-up</h3><span class="tag">Confirmed orders</span></div>
+        <div id="pickupList" class="stack-list"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Surplus forecast</h3><span class="tag">Moving average, N = 7</span></div>
+        <div class="chart-block">
+          <div class="chart-title"><b>Raw food</b><span id="fcRawLabel"></span></div>
+          <div id="chartRaw" class="chart"></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title"><b>Prepared food</b><span id="fcPrepLabel"></span></div>
+          <div id="chartPrep" class="chart"></div>
+        </div>
+        <div class="legend"><span><i class="sw sw-actual"></i>Recorded leftover (kg)</span><span><i class="sw sw-today"></i>Today so far</span><span><i class="sw sw-pred"></i>Predicted tomorrow</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Nearest NGOs for pick-up</h3><span class="tag">Graph + Dijkstra</span></div>
+        <div id="nearestList" class="stack-list"></div>
+      </div>
+    </div>
+  </section>

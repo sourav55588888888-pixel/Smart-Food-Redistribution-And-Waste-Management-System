@@ -1,0 +1,11 @@
+{
+  "name": "foodbridge-modular",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/frontend.test.js",
+    "test:api": "node tests/api.test.js",
+    "check": "node scripts/check-frontend.js"
+  }
+}
